@@ -24,7 +24,7 @@ Blocker: PC offline during the cloud session.
 
 | # | Item | Where | Done when |
 |---|------|-------|-----------|
-| 1 | Open the PR for branch `claude/project-thread-msl4c5` (the repo moved to `epaist/`, so the cloud session could not) | [compare link](https://github.com/epaist/Interpretable-Context-Methodology/compare/main...claude/project-thread-msl4c5?expand=1) | PR exists and is merged |
+| 1 | PR for branch `claude/project-thread-msl4c5` was opened by Bran on 2026-11-30 (PR number not seen by the cloud session); review and merge it | [compare link](https://github.com/epaist/Interpretable-Context-Methodology/compare/main...claude/project-thread-msl4c5?expand=1) | Merged |
 | 2 | Review and merge the stripped starter port | [epaist/icm-starter#1](https://github.com/epaist/icm-starter/pull/1) | Merged |
 | 3 | Pull the branch on the PC and run the full suite, slow real-model test included (the cloud run skipped it) | `python -m pytest` | All pass; note any failure here |
 | 4 | Run `python -m hces.find --bench` on the PC. Cloud result: 23 of 24 in the top 10, 20 of 24 in the top 5 | `workspaces/hces-lab/stages/05-end-to-end/output/instructions/keyword-find.md` | Numbers match or differences explained |
