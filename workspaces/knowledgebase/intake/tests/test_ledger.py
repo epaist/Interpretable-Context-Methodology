@@ -12,6 +12,7 @@ def test_playlist_prefix():
     assert ledger.is_claude_playlist("CLAUDE")
     assert not ledger.is_claude_playlist("My Claude list")
     assert not ledger.is_claude_playlist("Design")
+    assert ledger.is_claude_playlist("Design refs", prefix="Design")
 
 
 def test_pending_skips_done_and_skipped(tmp_path):

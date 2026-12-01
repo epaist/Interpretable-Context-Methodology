@@ -2,7 +2,7 @@
 
 One JSON line per event in a .jsonl file; the newest line for a video id wins.
 
-    python ledger.py match "<playlist title>"           -> yes / no
+    python ledger.py match "<playlist title>" [--prefix Claude]  -> yes / no
     python ledger.py pending <ledger.jsonl> <ids.txt>   -> ids still to process
     python ledger.py record <ledger.jsonl> --id ID --status done|failed|skipped|redo [--playlist P] [--title T] [--out PATH] [--note N]
 """
@@ -17,8 +17,8 @@ STATUSES = ("done", "failed", "skipped", "redo")
 MAX_FAILURES = 3
 
 
-def is_claude_playlist(title: str) -> bool:
-    return title.strip().lower().startswith(PREFIX)
+def is_claude_playlist(title: str, prefix: str = PREFIX) -> bool:
+    return title.strip().lower().startswith(prefix.strip().lower())
 
 
 def load(path: Path) -> list[dict]:
@@ -73,6 +73,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     m = sub.add_parser("match")
     m.add_argument("title")
+    m.add_argument("--prefix", default=PREFIX)
     p = sub.add_parser("pending")
     p.add_argument("ledger", type=Path)
     p.add_argument("ids", type=Path)
@@ -84,7 +85,7 @@ def main(argv=None) -> int:
         r.add_argument(opt)
     a = ap.parse_args(argv)
     if a.cmd == "match":
-        print("yes" if is_claude_playlist(a.title) else "no")
+        print("yes" if is_claude_playlist(a.title, a.prefix) else "no")
     elif a.cmd == "pending":
         ids = [l.strip() for l in a.ids.read_text(encoding="utf-8").splitlines() if l.strip()]
         for vid in pending(load(a.ledger), ids):
