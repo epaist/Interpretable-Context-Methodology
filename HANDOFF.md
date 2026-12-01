@@ -13,6 +13,13 @@ Owner: Bran, or any agent session once the PC is on
 Action: do the PC checks below, then merge both PRs.
 Blocker: PC offline during the cloud session.
 
+## What changed
+
+- `hces/find.py`, `python -m hces find <folder> "task" [--load]` and `--bench`: BM25 keyword pointers over markdown heading sections, no model.
+- `_core/CONVENTIONS.md` Pattern 18; root `CLAUDE.md` routing row, `find` trigger and the On Entry rule; `hces/README.md` rows; `hces/tests/test_find.py`.
+- Decision: no glossary file. A heading/bold/code glossary caught 16 of 24 in the top 10 and was a third the size of all files.
+- Apply on the PC: `git fetch origin claude/project-thread-msl4c5`, merge it (or merge the PR), then `pip install -r hces/requirements.txt` if the venv is old.
+
 ## Open items
 
 | # | Item | Where | Done when |
