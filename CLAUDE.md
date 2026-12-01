@@ -2,6 +2,10 @@
 
 ICM is a framework for building structured, multi-stage AI workflows out of markdown files and folder conventions. Each workspace gives AI agents the right context at each stage of a task, and gives humans clear edit surfaces between stages.
 
+## On Entry
+
+Read [HANDOFF.md](HANDOFF.md) first. If it lists open items, tell the user what is pending before starting other work, and update it before ending a session with unfinished work. Do not wait to be asked: the user may forget.
+
 ## Folder Map
 
 ```
