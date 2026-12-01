@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-01
 Project location: this repo (on the PC: `D:\0001_LOCAL_RAG`)
-Active run: Keyword find (Pattern 18)
+Active runs: Keyword find (Pattern 18); Resource intake system (`workspaces/knowledgebase/HANDOFF.md`)
 Status: Ready for review (code and tests done in the cloud; PC checks pending)
 
 Cloud sessions cannot run the PC's local model, Windows setup or real workspaces. Anything that needs the PC is listed here so a session on the PC, or the next cloud session, picks it up without being asked.
@@ -30,6 +30,7 @@ Blocker: PC offline during the cloud session.
 | 4 | Run `python -m hces.find --bench` on the PC. Cloud result: 23 of 24 in the top 10, 20 of 24 in the top 5 | `workspaces/hces-lab/stages/05-end-to-end/output/instructions/keyword-find.md` | Numbers match or differences explained |
 | 5 | Try `python -m hces find` on the real workspaces (`D:\0001_ICM`) with three real tasks; for any miss, add a `<!-- keywords: ... -->` line to that section | Pattern 18 | Misses fixed or accepted |
 | 6 | Decide whether stage CONTEXT.md files should call `find` before the gate by default | `_core/CONVENTIONS.md` Patterns 16 and 18 | Decision recorded here |
+| 7 | Resource intake (branch `claude/project-thread-hioc50`, built on the keyword-find branch): connect YouTube in Composio, compare with the `D:\0001_ICM` library, run the Aura top-15 capture on the PC, check the first scheduled YouTube run on 2026-12-15 | [workspaces/knowledgebase/HANDOFF.md](workspaces/knowledgebase/HANDOFF.md) | Its open items closed |
 
 ## Not verified
 
