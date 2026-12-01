@@ -328,6 +328,26 @@ A local model (llama.cpp, Qwen3.5-9B) does the extraction and answering at no co
 
 ---
 
+## Pattern 18: Keyword Find
+
+Agent skills load in steps: a one-line description is always in context, the full skill only when the task matches it. ICM's layers already do this for routing (Layers 0 to 2). Keyword find does it for the reference files below them, before a stage has hand scope (Pattern 4) and before paying for the gate (Pattern 16):
+
+```
+python -m hces find workspaces/<workspace> "what the agent is about to do"
+```
+
+It cuts every markdown file in the folder into heading sections, ranks them by keyword match (BM25), and prints one line per hit: `file#heading`, its size, and its first line. The agent reads those pointers (about 300 tokens for ten), then opens only the sections it needs, or reruns with `--load` to print them. No model, no embeddings, no cost, about a millisecond per search.
+
+There is no glossary file to keep. A hand-kept glossary goes stale and duplicates its sources (Pattern 5), and an index built from headings and bold terms was too thin: on the stage 05 instruction questions it caught 13 of 24 answers in its top five and 16 of 24 in its top ten, and the glossary file alone was a third the size of loading every file, too big to sit in early context. Searching the section text itself caught 23 of 24 in the top ten at about 1,800 tokens, against 32,807 for every file (`workspaces/hces-lab/stages/05-end-to-end/output/instructions/keyword-find.md`). The files are the index. Where a section is known by a word it never uses, add it inside the section, where the search reads it:
+
+```
+<!-- keywords: refund, money back, chargeback -->
+```
+
+Keyword find misses what no word in a section names. When a miss would matter, run the gate: it judges every section against the task and caught the needed sections 99% of the time.
+
+---
+
 ## Quality Guardrails
 
 - CONTEXT.md files: under 80 lines

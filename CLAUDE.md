@@ -18,7 +18,7 @@ model-workspace-protocol/
     ├── course-deck-production/        (unstructured material -> course PowerPoints)
     ├── workspace-builder/             (builds new MWP workspaces)
     └── hces-lab/                      (builds and measures the HCES gate and memory store)
-hces/                                  (HCES v1: `python -m hces gate | remember | recall`, see hces/README.md)
+hces/                                  (HCES v1: `python -m hces find | gate | remember | recall`, see hces/README.md)
 ```
 
 ## Routing
@@ -28,6 +28,7 @@ hces/                                  (HCES v1: `python -m hces gate | remember
 | Create content with script-to-animation | `workspaces/script-to-animation/CLAUDE.md` |
 | Build course slide decks from source material | `workspaces/course-deck-production/CLAUDE.md` |
 | Build a new workspace for any domain | `workspaces/workspace-builder/CLAUDE.md` |
+| Find which files and sections mention a term or task | `python -m hces find <folder> "task"` (Pattern 18, free) |
 | Pick the reference sections a stage task needs | `python -m hces gate` (Pattern 16 in `_core/CONVENTIONS.md`) |
 | Store or look up facts that change over time | `python -m hces remember` / `recall` (Pattern 17) |
 | See how HCES was built and measured | `workspaces/hces-lab/CLAUDE.md` |
@@ -41,6 +42,7 @@ hces/                                  (HCES v1: `python -m hces gate | remember
 |---------|--------|
 | `setup` | Run onboarding in whatever workspace you are in |
 | `status` | Show pipeline completion for the current workspace |
+| `find` | Run `python -m hces find` on the current workspace with the task, then open only the sections it points to |
 | `gate` | Run the HCES gate for the current stage and task, then read `output/gate-kept.md` instead of the whole reference files |
 | `remember` | Store a dated note in this workspace's memory (`memory.sqlite`) |
 | `recall` | Answer from this workspace's memory as of a date |
