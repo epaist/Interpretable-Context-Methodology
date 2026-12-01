@@ -1,5 +1,8 @@
 """One command for HCES v1. Run from the home root as `python -m hces <command>`.
 
+  python -m hces find FOLDER "task text" [--top 10] [--load]
+      Keyword find (Pattern 18): BM25 over every markdown section under FOLDER, prints pointers. Free, no model.
+
   python -m hces gate STAGE_DIR --task "..." --yes
       The ICM gate (Pattern 16): judges every reference section a stage's Inputs table names against the task,
       keeps what passes the frozen cutoffs, writes the manifest. JEV only (pennies).
@@ -103,8 +106,13 @@ def main(argv=None) -> int:
         from hces import gate
 
         return gate.main(argv[1:])
-    ap = argparse.ArgumentParser(prog="python -m hces", description="HCES v1: gate, remember, recall")
+    if argv[:1] == ["find"]:
+        from hces import find
+
+        return find.main(argv[1:])
+    ap = argparse.ArgumentParser(prog="python -m hces", description="HCES v1: find, gate, remember, recall")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("find", help="keyword find over a folder's markdown; see python -m hces find --help")
     sub.add_parser("gate", help="the ICM gate; see python -m hces gate --help")
     for name in ("remember", "recall"):
         p = sub.add_parser(name)

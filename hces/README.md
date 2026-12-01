@@ -10,6 +10,7 @@ Setup once: Python 3.12, then `python -m venv .venv` and `.venv\Scripts\python.e
 
 | Command | What it does | Cost |
 |---------|--------------|------|
+| `python -m hces find <folder> "task" [--load]` | Points to the markdown sections that match the task by keyword (Pattern 18); the agent opens only those | Free, no model |
 | `python -m hces gate <stage folder> --task "..." --out <stage>/output/gate-kept.md --yes` | Picks the reference sections a stage task needs (Pattern 16); the agent reads `gate-kept.md` instead of the whole files | JEV, under a cent per task; judgments are stored and reused |
 | `python -m hces remember --store memory.sqlite --file note.md --date 2026-11-15 --yes` | Adds one dated record to a memory store (Pattern 17); prints the facts it found | JEV, about a tenth of a cent; local model free |
 | `python -m hces recall --store memory.sqlite "question" --as-of 2026-11-15 --notes` | Answers from memory as of a date, with the notes it used | Local model free |
@@ -50,7 +51,8 @@ Built from scratch: HTES is the idea, not the template. Each module is created b
 | `stream.py` | The Quillmere test stream: ledger, record plans for phases A to C, questions, record writer | Stage 06 |
 | `local_llm.py` | Claude-shaped client for a local llama.cpp server, so every step can run at no cost | Stage 06 |
 | `gate.py`, `pilot.py` | The stage gate on an ICM stage's Inputs table, and the stage 07 pilot that measured it | Stage 07 |
-| `__main__.py` | The v1 command: `gate`, `remember`, `recall` | v1 |
+| `find.py` | Keyword find: BM25 over every heading section in a folder, pointers first; `--bench` on the stage 05 questions | v1 |
+| `__main__.py` | The v1 command: `find`, `gate`, `remember`, `recall` | v1 |
 | `data/` | Local databases and indexes; `*.db` is gitignored | Stage 01 |
 | `tests/` | One `test_<module>.py` per module, written with the module | Stage 01 onward |
 
