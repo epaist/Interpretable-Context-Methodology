@@ -21,7 +21,6 @@ model-workspace-protocol/
     ├── script-to-animation/           (content idea -> animated video)
     ├── course-deck-production/        (unstructured material -> course PowerPoints)
     ├── workspace-builder/             (builds new MWP workspaces)
-    ├── knowledgebase/                 (library: resource intake, web design styles and patterns, YouTube intake)
     └── hces-lab/                      (builds and measures the HCES gate and memory store)
 hces/                                  (HCES v1: `python -m hces find | gate | remember | recall`, see hces/README.md)
 ```
@@ -33,7 +32,6 @@ hces/                                  (HCES v1: `python -m hces find | gate | r
 | Create content with script-to-animation | `workspaces/script-to-animation/CLAUDE.md` |
 | Build course slide decks from source material | `workspaces/course-deck-production/CLAUDE.md` |
 | Build a new workspace for any domain | `workspaces/workspace-builder/CLAUDE.md` |
-| Add a website, video or document to the library, or find a web design style or pattern | `workspaces/knowledgebase/CONTEXT.md` |
 | Find which files and sections mention a term or task | `python -m hces find <folder> "task"` (Pattern 18, free) |
 | Pick the reference sections a stage task needs | `python -m hces gate` (Pattern 16 in `_core/CONVENTIONS.md`) |
 | Store or look up facts that change over time | `python -m hces remember` / `recall` (Pattern 17) |
